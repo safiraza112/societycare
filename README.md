@@ -14,19 +14,38 @@ The interface is available in **English**, **اردو (Urdu)**, **پنجابی (
 4. [Installation (local, MySQL)](#installation-local-mysql)
 5. [Email setup (Mailtrap / SMTP)](#email-setup-mailtrap--smtp)
 6. [Default admin account](#default-admin-account)
-7. [Duplicate complaint detection](#duplicate-complaint-detection)
-8. [Team members & repository workflow](#team-members--repository-workflow)
+7. [First steps after installing](#first-steps-after-installing)
+8. [Duplicate complaint detection](#duplicate-complaint-detection)
+9. [Project structure](#project-structure)
+10. [Testing](#testing)
+11. [Group members & repository workflow](#group-members--repository-workflow)
 
 ---
 
 ## Features
 
-* **Resident Portal:** Register, log in, submit complaints with category/priority/location details, attach photos, and track real-time status updates via unique tracking IDs (`SC-2026-000001`).
-* **Smart Duplicate Complaint Detection:** Automatically detects repeat or similar complaint submissions from the same user ID/category and flags them with linked tracking IDs.
-* **Admin Control Panel:** Manage residents and maintenance staff, assign complaints, monitor resolution timelines, and control permissions to allow or block duplicate complaint submissions.
-* **Maintenance Staff Dashboard:** View assigned tasks, update complaint progress (`Pending`, `In Progress`, `Resolved`), and log resolution remarks.
-* **Email Notifications:** Automated email alerts for complaint registration, status changes, and resolution updates via SMTP / Mailtrap.
-* **Multilingual & RTL Support:** Seamless switching across **English**, **اردو (Urdu)**, **پنجابی (Punjabi, Shahmukhi)**, and **سنڌي (Sindhi)** with automatic right-to-left (RTL) layout adaptation.
+* **Resident Portal:**
+  * User registration, login, and profile management.
+  * Submit maintenance complaints with category, priority, block/house location, description, and photo evidence.
+  * Track live complaint progress using a unique tracking ID (`SC-2026-000001`).
+  * View complaint history, status timeline, and resolution notes.
+* **Smart Duplicate Complaint Detection:**
+  * Automatically checks repeat or similar complaint submissions from the same user ID and category.
+  * Assigns traceable tracking IDs to repeat submissions and links them to existing records.
+  * Admin-controlled permission toggle to allow or block duplicate complaint submissions system-wide or per case.
+* **Admin Control Panel:**
+  * Full overview dashboard with complaint statistics (Total, Pending, In Progress, Resolved, Duplicate Flagged).
+  * Manage residents and maintenance staff accounts.
+  * Assign complaints to specific maintenance staff members and update priorities.
+  * Configure duplicate complaint submission rules and permissions.
+* **Maintenance Staff Portal:**
+  * Dedicated dashboard showing assigned complaints.
+  * Update complaint status (`Pending` → `In Progress` → `Resolved`) and attach resolution remarks.
+* **Automated Email Notifications:**
+  * Sends email alerts via SMTP / Mailtrap upon complaint registration, staff assignment, status updates, and resolution.
+* **Multilingual & Automatic RTL Support:**
+  * Full UI translation in **English**, **اردو (Urdu)**, **پنجابی (Punjabi, Shahmukhi)**, and **سنڌي (Sindhi)**.
+  * Selecting Urdu, Punjabi, or Sindhi automatically switches the entire page direction (`dir="rtl"`) and layout alignment.
 
 ---
 
@@ -34,18 +53,19 @@ The interface is available in **English**, **اردو (Urdu)**, **پنجابی (
 
 * **Backend:** PHP 8.2+, Laravel MVC Framework
 * **Frontend:** Blade Templates, HTML5, CSS3, JavaScript, Vite
-* **Database:** MySQL
+* **Database:** MySQL / MariaDB
 * **Mail Testing:** Mailtrap Sandbox SMTP
+* **Testing:** PHPUnit (Feature & Unit Tests)
 * **Local Server Environment:** Laragon / XAMPP
 
 ---
 
 ## Requirements
 
-* PHP `>= 8.2`
-* Composer
-* MySQL `>= 8.0` (or MariaDB equivalent)
-* Node.js & NPM (for frontend asset compilation via Vite)
+* PHP `>= 8.2` (with `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo` extensions enabled)
+* Composer `>= 2.x`
+* MySQL `>= 8.0` or MariaDB `>= 10.4`
+* Node.js `>= 18.x` & NPM (for compiling frontend assets with Vite)
 * Laragon or XAMPP (recommended on Windows)
 
 ---
@@ -53,10 +73,10 @@ The interface is available in **English**, **اردو (Urdu)**, **پنجابی (
 ## Installation (local, MySQL)
 
 1. **Place the project folder**
-   Extract or place the `societycare` folder inside your local web server directory (for example, `C:\laragon\www\societycare`).
+   Extract or copy the `societycare` folder into your local web server root directory (e.g., `C:\laragon\www\societycare`).
 
-2. **Install PHP & frontend dependencies**
-   Open a terminal inside the project root and run:
+2. **Install PHP and frontend dependencies**
+   Open a terminal inside the project root directory and run:
    ```bash
    composer install
    npm install
@@ -68,8 +88,13 @@ The interface is available in **English**, **اردو (Urdu)**, **پنجابی (
    ```bash
    copy .env.example .env
    ```
-   Open `.env` and update your MySQL database connection:
+   Open `.env` and set your local MySQL database credentials:
    ```env
+   APP_NAME=SocietyCare
+   APP_ENV=local
+   APP_DEBUG=true
+   APP_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
+
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
@@ -78,29 +103,29 @@ The interface is available in **English**, **اردو (Urdu)**, **پنجابی (
    DB_PASSWORD=
    ```
 
-4. **Generate application key & link storage**
+4. **Generate application key & create storage symlink**
    ```bash
    php artisan key:generate
    php artisan storage:link
    ```
 
-5. **Run database migrations & seeders**
+5. **Create database, run migrations & seeders**
    Create an empty database named `societycare` in MySQL, then run:
    ```bash
    php artisan migrate --seed
    ```
 
-6. **Start the local server**
+6. **Start the local development server**
    ```bash
    php artisan serve
    ```
-   Visit `http://127.0.0.1:8000` in your browser.
+   Open `http://127.0.0.1:8000` in your browser.
 
 ---
 
 ## Email setup (Mailtrap / SMTP)
 
-To test outgoing complaint notification emails locally using Mailtrap Sandbox, configure the mail settings in your `.env` file:
+To test outgoing complaint email notifications locally using **Mailtrap Sandbox**, add your Mailtrap SMTP credentials to `.env`:
 
 ```env
 MAIL_MAILER=smtp
@@ -113,7 +138,7 @@ MAIL_FROM_ADDRESS="noreply@societycare.local"
 MAIL_FROM_NAME="SocietyCare"
 ```
 
-After updating `.env`, clear the configuration cache:
+After saving `.env`, clear the configuration cache so Laravel picks up the new mail settings:
 ```bash
 php artisan config:clear
 ```
@@ -122,30 +147,76 @@ php artisan config:clear
 
 ## Default admin account
 
-After running `php artisan migrate --seed`, you can sign in with the seeded administrator account:
+Running `php artisan migrate --seed` creates the default administrator account:
 
 * **Email:** `admin@societycare.com`
 * **Password:** `password`
 
-*(Change the default password after your first login.)*
+*(Please change the default password after your first login.)*
+
+---
+
+## First steps after installing
+
+1. **Log in as Admin** using the default administrator credentials above.
+2. **Add Maintenance Staff** accounts (for example, electricians, plumbers, and general maintenance staff) from the Admin User Management panel.
+3. **Verify Duplicate Settings** in the Admin panel to confirm whether repeat complaint submissions from the same user are allowed with tracking IDs or blocked.
+4. **Register a Resident Account** (or log in with a seeded resident user) and submit a test complaint to verify tracking ID generation (`SC-2026-000001`), staff assignment, and Mailtrap email delivery.
+5. **Test Language Switching** from the top navigation bar across **English**, **اردو**, **پنجابی**, and **سنڌي** to verify translations and RTL layout switching.
 
 ---
 
 ## Duplicate complaint detection
 
-* When a resident submits a complaint matching an existing open issue under the same user ID or category, SocietyCare automatically flags it as a duplicate and generates a traceable reference ID.
-* Administrators can toggle duplicate submission permissions from the Admin Panel to either block repeat submissions or allow them under a tracked parent ticket.
+* Every complaint receives a sequential tracking identifier formatted as `SC-YYYY-XXXXXX` (e.g., `SC-2026-000001`).
+* When a resident submits a new complaint matching an existing open issue under the same user ID or category, SocietyCare flags it as a repeat/duplicate submission and assigns a linked tracking ID.
+* Administrators retain full control in the Admin Panel to allow repeat tracked complaints or enforce blocking rules for duplicate submissions.
 
 ---
 
-## Team members & repository workflow
+## Project structure
 
-| Member | Role & Assigned Modules |
-| :--- | :--- |
-| **Safi Raza (BSE 24S 069) — Team Lead** | Project architecture, system integration, database schema, authentication, admin duplicate-complaint controls, and repository deployment |
-| **Member 2** | Resident portal, complaint submission forms, and tracking ID generation (`SC-2026-000001`) |
-| **Member 3** | Maintenance staff dashboard, task assignment workflow, and status/email notifications |
-| **Member 4** | Responsive frontend UI design and multilingual localization (English, Urdu, Punjabi, Sindhi with RTL support) |
+```text
+societycare/
+├── app/
+│   ├── Http/Controllers/      # Auth, Resident, Admin, Staff & Language controllers
+│   ├── Mail/                  # Complaint notification mailables
+│   ├── Models/                # User, Complaint, Category, StatusLog models
+│   └── Services/              # Tracking ID generator & duplicate detection logic
+├── database/
+│   ├── migrations/            # Database table schemas
+│   └── seeders/               # Default admin, staff, categories & sample seeders
+├── lang/
+│   ├── en/                    # English translations
+│   ├── ur/                    # Urdu translations (RTL)
+│   ├── pa/                    # Punjabi Shahmukhi translations (RTL)
+│   └── sd/                    # Sindhi translations (RTL)
+├── public/                    # Public assets & uploaded complaint attachments
+├── resources/views/           # Blade templates (Admin, Resident, Staff, Auth)
+├── routes/web.php             # Application web routes
+└── tests/Feature/             # PHPUnit feature test suite
+```
+
+---
+
+## Testing
+
+Run the automated PHPUnit feature test suite (covering authentication, complaint CRUD, workflow transitions, duplicate detection, role permissions, and localization):
+
+```bash
+php artisan test
+```
+
+---
+
+## Group members & repository workflow
+
+| Name | Roll Number | GitHub Username | Role & Assigned Modules |
+| :--- | :--- | :--- | :--- |
+| **Safi Raza (Team Lead)** | BSE-24S-069 | [@safiraza112](https://github.com/safiraza112) | Project architecture, system integration, database schema, authentication, admin duplicate-complaint controls, and repository deployment |
+| **Wakeel Hussain** | BSE-24S-054 | [@wakeelh1](https://github.com/wakeelh1) | Resident portal, complaint submission forms, and tracking ID generation (`SC-2026-000001`) |
+| **Ibrahim Abbasi** | BSE-24S-102 | [@abbasiibrahim851-web](https://github.com/abbasiibrahim851-web) | Maintenance staff dashboard, task assignment workflow, and status/email notifications |
+| **Umar Khan** | BSE-24S-095 | [@umarkhan987](https://github.com/umarkhan987) | Responsive frontend UI design and multilingual localization (English, Urdu, Punjabi, Sindhi with RTL support) |
 
 ### Repository Workflow
 
