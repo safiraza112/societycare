@@ -1,5 +1,7 @@
 # SocietyCare – Smart Complaint & Issue Tracking System
 
+**Live Demo:** [https://societycare.infinityfree.io/](https://societycare.infinityfree.io/)
+
 SocietyCare is a Laravel MVC web app for housing societies. Residents report maintenance issues, the society office assigns them to maintenance staff, and everyone follows progress through one tracking ID per complaint (`SC-2026-000001`).
 
 The interface is available in **English**, **اردو (Urdu)**, **پنجابی (Punjabi, Shahmukhi)** and **سنڌي (Sindhi)**. Urdu, Punjabi and Sindhi switch the whole layout to right-to-left automatically.
