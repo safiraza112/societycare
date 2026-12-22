@@ -5,7 +5,9 @@ namespace Tests\Feature\Auth;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Notifications\ActivityNotification;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -26,6 +28,7 @@ class RegistrationTest extends TestCase
 
     public function test_new_residents_are_persisted_unapproved_and_admins_are_notified(): void
     {
+        Notification::fake();
         $block = $this->block();
         $admin = $this->admin();
 
@@ -40,8 +43,10 @@ class RegistrationTest extends TestCase
             'terms' => '1',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('resident.dashboard'));
+        // Not signed in: the resident must verify the email first.
+        $this->assertGuest();
+        $response->assertRedirect(route('login'));
+        Notification::assertSentTo(User::where('email', 'ayesha@example.com')->first(), VerifyEmail::class);
 
         $this->assertDatabaseHas('users', [
             'email' => 'ayesha@example.com',
@@ -51,10 +56,8 @@ class RegistrationTest extends TestCase
             'is_approved' => false,
         ]);
 
-        $this->assertDatabaseHas('notifications', [
-            'notifiable_id' => $admin->id,
-            'type' => ActivityNotification::class,
-        ]);
+        Notification::assertSentTo($admin, ActivityNotification::class);
+        $this->assertNull(User::where('email', 'ayesha@example.com')->first()->email_verified_at);
     }
 
     public function test_registration_requires_block_and_house(): void

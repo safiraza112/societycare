@@ -19,6 +19,7 @@ class UserManagementService
         }
 
         $resident->forceFill([
+            'email_verified_at' => now(),
             'is_approved' => true,
             'approved_at' => now(),
             'approved_by' => $admin->id,

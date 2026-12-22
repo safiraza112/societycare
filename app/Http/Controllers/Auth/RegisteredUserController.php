@@ -11,7 +11,6 @@ use App\Services\SettingsService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
@@ -75,9 +74,8 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
         $this->notifications->registrationPending($user);
 
-        Auth::login($user);
-        $request->session()->put('locale', $user->locale);
-
-        return redirect()->route('resident.dashboard')->with('success', __('app.flash.registered_pending'));
+        // The verification email is sent by the Registered event. The resident
+        // must click the link before they can sign in.
+        return redirect()->route('login')->with('status', __('app.auth.verify_sent'));
     }
 }

@@ -28,6 +28,14 @@
         <button type="submit" class="btn btn-primary w-100 btn-lg">{{ __('app.nav.login') }}</button>
     </form>
 
+    @if ($errors->first('email') === __('app.auth.verify_required'))
+        <form method="POST" action="{{ route('verification.resend') }}" class="text-center mt-3">
+            @csrf
+            <input type="hidden" name="email" value="{{ old('email') }}">
+            <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-envelope-arrow-up"></i> {{ __('app.auth.resend_verification') }}</button>
+        </form>
+    @endif
+
     <p class="text-center small text-muted mt-4 mb-0">
         {{ __('app.auth.no_account') }} <a href="{{ route('register') }}" class="fw-medium">{{ __('app.home.cta_register') }}</a>
     </p>

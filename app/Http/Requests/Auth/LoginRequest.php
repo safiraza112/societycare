@@ -63,6 +63,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! Auth::user()->hasVerifiedEmail()) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => __('app.auth.verify_required'),
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
