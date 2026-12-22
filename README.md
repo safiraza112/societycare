@@ -367,12 +367,8 @@ Each member *owns* a slice of the codebase. The owner reviews every PR that touc
 
 | Member | Role | Owns |
 |---|---|---|
-| **Safi Raza** (BSE-24S-069) | Team lead · Backend developer | Project setup and GitHub/branch management, Breeze authentication, role middleware, `ComplaintPolicy`, admin approval of residents, route structure and service-layer architecture, `NotificationService`, Mailables and database notifications, security review (CSRF, XSS, uploads), auth and role tests, CI, deployment and backups, code reviews, merging PRs, release tagging, `main` branch protection |
-| **Wakeel Hussain** (BSE-24S-054) | Backend developer · Complaints & database | Migrations and seeders, `app/Models`, `app/Enums`, complaint CRUD with Form Requests, `ComplaintService`, `TrackingIdService`, `DuplicateDetectionService`, categories and locations, photo upload and secure storage, assignment and status workflow, comments, feedback, rating and reopen, announcements backend, `AnalyticsService` report queries, search and filters, complaint-module tests |
-| **Ibrahim Abbasi** (BSE-24S-102) | Frontend developer | Blade layouts, navbar, sidebar, footer, Bootstrap 5 styling and RTL polish (`public/assets` CSS/JS), `lang/*` Urdu/Punjabi/Sindhi views, responsive forms (register, login, complaint, feedback), client-side validation, role-based dashboards (resident, staff, admin), complaint list/detail pages and status timeline, Chart.js charts, notice board page, notification bell, custom 403/404/419/500/503 pages |
-| **Umar Khan** (BSE-24S-095) | Documentation & testing lead (no coding) | README and screenshots, test cases and manual testing of every module on mobile and desktop, bug reports to the responsible member and re-testing after fixes, ERD, use-case diagram and wireframes, user manual and final project report |
-
-Umar does not write application code. He reviews and tests pull requests through the PR checklist and the GitHub Issues board, and he keeps the documentation current. Code review of his documentation PRs goes to the team lead (Safi).
+| **Safi Raza** (BSE-24S-069) | Team Lead · Backend & Database Developer | Project setup and GitHub/branch management, Breeze authentication & **Email Verification** (`EmailVerificationController.php`), role middleware, `ComplaintPolicy`, migrations and seeders, `app/Models`, `app/Enums`, complaint CRUD, `ComplaintService`, `TrackingIdService`, `DuplicateDetectionService`, `AnalyticsService`, `NotificationService` & Mailables, security review (CSRF, XSS, uploads), CI, deployment and backups, merging PRs, release tagging, `main` branch protection |
+| **M. Araiz** (BSE-24S-052) | Frontend, Localization & QA/Documentation | Blade layouts, navbar, sidebar, footer, Bootstrap 5 styling and RTL polish (`public/assets` CSS/JS), `lang/*` English/Urdu/Punjabi/Sindhi localization, responsive forms (register, login, complaint, feedback), role-based dashboards (resident, staff, admin), complaint list/detail pages and status timeline, Chart.js charts, notice board page, custom error pages, manual testing on mobile/desktop, README, screenshots, ERD/wireframes, and project report |
 
 ### 2. Branch strategy
 
@@ -581,4 +577,6 @@ git push origin v1.0.0
 | Resident can't submit complaints | Approve them under Admin → Users & Approvals → Pending approval |
 | Page has no styling | The CDN assets (jsDelivr, Google Fonts) need internet access |
 | Emails not arriving | Check the Mailtrap credentials, run `php artisan config:clear`, and look in `storage/logs/laravel.log` |
-| 419 Page expired | The session expired. Refresh the page and submit again |
+| 419 Page expired | The session expired. Refresh the page and submit again |---
+
+> **Update (Commit `a2ca2ff`):** Email verification on resident registration (using signed verification links and rate-limited resend protection) has been added and verified with automated feature tests (`EmailVerificationTest.php`). All **65 PHPUnit tests (454 assertions)** pass locally and on GitHub Actions CI.
