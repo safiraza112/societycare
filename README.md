@@ -357,9 +357,9 @@ On Windows without bash, use Git Bash, or zip the folder by hand after deleting 
 
 ---
 
-## 4-Member Team GitHub Workflow Guide
+## 2-Member Team GitHub Workflow Guide
 
-**Team:** Safi Raza · Wakeel Hussain · Ibrahim Abbasi · Umar Khan
+**Team:** Safi Raza · M.Araiz
 
 ### 1. Roles & module ownership
 
@@ -368,7 +368,7 @@ Each member *owns* a slice of the codebase. The owner reviews every PR that touc
 | Member | Role | Owns |
 |---|---|---|
 | **Safi Raza** (BSE-24S-069) | Team Lead · Backend & Database Developer | Project setup and GitHub/branch management, Breeze authentication & **Email Verification** (`EmailVerificationController.php`), role middleware, `ComplaintPolicy`, migrations and seeders, `app/Models`, `app/Enums`, complaint CRUD, `ComplaintService`, `TrackingIdService`, `DuplicateDetectionService`, `AnalyticsService`, `NotificationService` & Mailables, security review (CSRF, XSS, uploads), CI, deployment and backups, merging PRs, release tagging, `main` branch protection |
-| **M. Araiz** (BSE-24S-052) | Frontend, Localization & QA/Documentation | Blade layouts, navbar, sidebar, footer, Bootstrap 5 styling and RTL polish (`public/assets` CSS/JS), `lang/*` English/Urdu/Punjabi/Sindhi localization, responsive forms (register, login, complaint, feedback), role-based dashboards (resident, staff, admin), complaint list/detail pages and status timeline, Chart.js charts, notice board page, custom error pages, manual testing on mobile/desktop, README, screenshots, ERD/wireframes, and project report |
+| **M. Araiz** (BSE-24S-092) | Frontend, Localization & QA/Documentation | Blade layouts, navbar, sidebar, footer, Bootstrap 5 styling and RTL polish (`public/assets` CSS/JS), `lang/*` English/Urdu/Punjabi/Sindhi localization, responsive forms (register, login, complaint, feedback), role-based dashboards (resident, staff, admin), complaint list/detail pages and status timeline, Chart.js charts, notice board page, custom error pages, manual testing on mobile/desktop, README, screenshots, ERD/wireframes, and project report |
 
 ### 2. Branch strategy
 
